@@ -291,6 +291,7 @@ app.delete('/matriculas/:id', (req, res) => {
 // ================================================================
 // LIGA O SERVIDOR
 // ================================================================
+
 const PORT = 4000;
 
 // [FLUXO] Inicia a escuta HTTP da API na porta 4000
@@ -308,6 +309,7 @@ app.get("/api/v1/dashboard", (req, res) => {
   const cursosEncerrados = cursosUnicos.filter((c) => c.status === "ENCERRADO").length;
   const cargaHorariaTotal = cursosUnicos.reduce((acc, c) => acc + Number(c.cargaHoraria || 0), 0);
   const cargaHorariaMedia = totalCursos > 0 ? Number((cargaHorariaTotal / totalCursos).toFixed(2)) : 0;
+  const totalMatriculas = matriculas.length;
 
   res.status(200).json({
     resumo: {
@@ -316,12 +318,14 @@ app.get("/api/v1/dashboard", (req, res) => {
       cursosEncerrados,
       cargaHorariaTotal,
       cargaHorariaMedia,
+      totalMatriculas,
     },
     cursos: cursosUnicos.map((c, index) => ({
       id: index + 1,
       nome: c.nome,
       cargaHoraria: c.cargaHoraria,
       status: c.status,
+      matriculas: matriculas.filter((m) => m.cursoId === c.id).length,
     })),
   });
 });
