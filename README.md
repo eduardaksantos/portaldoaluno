@@ -453,4 +453,10 @@ npm start
 
 ./tabela_terminal.sh
 
+## TABELA EMILY SIBIA
+
+```bash
+./grafico_barras.sh
+
 ```
+
