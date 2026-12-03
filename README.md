@@ -416,7 +416,7 @@ conferir se foi apagada:
 curl -s http://localhost:4000/matriculas | jq
 ```
 ----------------------------------------------------------------------------------------------------------------
-AULA BONUS
+##AULA BONUS
 
 #Subir a API REST na porta 4000
 ```bash
@@ -442,5 +442,15 @@ sleep 1
 sed 's/4000/4088/g' dados_exemplo.sh | bash
 curl -s http://localhost:4088/api/v1/dashboard | jq .
 pkill -u $USER -f "node"
+
+```
+
+----------------------------------------------------------------------------------------------------------------
+## TABELA 
+```bash
+
+npm start
+
+./tabela_terminal.sh
 
 ```
