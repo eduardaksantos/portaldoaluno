@@ -1,3 +1,3 @@
 "ID","CURSO_ID","ALUNO","EMAIL","STATUS"
-1,1,"Eduarda Kramer dos Santos","eduarda@email.com","ATIVA"
-2,2,"Emily Sibia de Paula","emily@email.com","ATIVA"
+1,1,"Eduarda Kramer dos Santos","eduarda@email.com","CONCLUIDA"
+2,1,"Emily Sibia de Paula","emily@email.com","CANCELADA"

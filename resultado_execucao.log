@@ -1,21 +1,21 @@
 ===== CURSOS =====
 1. POST /cursos (201)
 {
-  "id": 4,
+  "id": 72,
   "nome": "DEV",
   "descricao": "Desenvolvimento de Sistemas",
   "cargaHoraria": 400,
   "status": "ATIVO"
 }
 {
-  "id": 5,
+  "id": 73,
   "nome": "Instrumentação",
   "descricao": "Instrumentação Industrial",
   "cargaHoraria": 300,
   "status": "ATIVO"
 }
 {
-  "id": 6,
+  "id": 74,
   "nome": "Química",
   "descricao": "Química Industrial",
   "cargaHoraria": 320,
@@ -26,42 +26,56 @@
 3. GET /cursos (lista)
 [
   {
-    "id": 1,
+    "id": 67,
     "nome": "DEV",
-    "descricao": "Desenvolvimento de Sistemas",
+    "descricao": "Desenvolvimento de sistemas",
     "cargaHoraria": 400,
     "status": "ATIVO"
   },
   {
-    "id": 2,
-    "nome": "Petroquímica",
-    "descricao": "Processos Petroquímicos",
+    "id": 68,
+    "nome": "Instrumentação",
+    "descricao": "Controle de processos industriais",
     "cargaHoraria": 360,
     "status": "ATIVO"
   },
   {
-    "id": 3,
-    "nome": "Instrumentação",
-    "descricao": "Instrumentação Industrial",
+    "id": 69,
+    "nome": "Química",
+    "descricao": "Análises químicas",
+    "cargaHoraria": 320,
+    "status": "ATIVO"
+  },
+  {
+    "id": 70,
+    "nome": "Petroquímica",
+    "descricao": "Indústria petroquímica",
     "cargaHoraria": 380,
     "status": "ATIVO"
   },
   {
-    "id": 4,
+    "id": 71,
+    "nome": "Eletroeletrônica",
+    "descricao": "Eletricidade e automação",
+    "cargaHoraria": 340,
+    "status": "ENCERRADO"
+  },
+  {
+    "id": 72,
     "nome": "DEV",
     "descricao": "Desenvolvimento de Sistemas",
     "cargaHoraria": 400,
     "status": "ATIVO"
   },
   {
-    "id": 5,
+    "id": 73,
     "nome": "Instrumentação",
     "descricao": "Instrumentação Industrial",
     "cargaHoraria": 300,
     "status": "ATIVO"
   },
   {
-    "id": 6,
+    "id": 74,
     "nome": "Química",
     "descricao": "Química Industrial",
     "cargaHoraria": 320,
@@ -71,42 +85,49 @@
 4. GET /cursos?status=ATIVO (filtro)
 [
   {
-    "id": 1,
+    "id": 67,
     "nome": "DEV",
-    "descricao": "Desenvolvimento de Sistemas",
+    "descricao": "Desenvolvimento de sistemas",
     "cargaHoraria": 400,
     "status": "ATIVO"
   },
   {
-    "id": 2,
-    "nome": "Petroquímica",
-    "descricao": "Processos Petroquímicos",
+    "id": 68,
+    "nome": "Instrumentação",
+    "descricao": "Controle de processos industriais",
     "cargaHoraria": 360,
     "status": "ATIVO"
   },
   {
-    "id": 3,
-    "nome": "Instrumentação",
-    "descricao": "Instrumentação Industrial",
+    "id": 69,
+    "nome": "Química",
+    "descricao": "Análises químicas",
+    "cargaHoraria": 320,
+    "status": "ATIVO"
+  },
+  {
+    "id": 70,
+    "nome": "Petroquímica",
+    "descricao": "Indústria petroquímica",
     "cargaHoraria": 380,
     "status": "ATIVO"
   },
   {
-    "id": 4,
+    "id": 72,
     "nome": "DEV",
     "descricao": "Desenvolvimento de Sistemas",
     "cargaHoraria": 400,
     "status": "ATIVO"
   },
   {
-    "id": 5,
+    "id": 73,
     "nome": "Instrumentação",
     "descricao": "Instrumentação Industrial",
     "cargaHoraria": 300,
     "status": "ATIVO"
   },
   {
-    "id": 6,
+    "id": 74,
     "nome": "Química",
     "descricao": "Química Industrial",
     "cargaHoraria": 320,
@@ -115,53 +136,29 @@
 ]
 5. GET /cursos/1 (por ID)
 {
-  "id": 1,
-  "nome": "DEV",
-  "descricao": "Desenvolvimento de Sistemas",
-  "cargaHoraria": 400,
-  "status": "ATIVO"
+  "erro": "Curso não encontrado"
 }
 6. GET /cursos/999 (404)
 {"erro":"Curso não encontrado"}HTTP 404
 7. PUT /cursos/1 (substitui tudo)
 {
-  "id": 1,
-  "nome": "DEV",
-  "descricao": "Desenvolvimento Full Stack",
-  "cargaHoraria": 420,
-  "status": "ATIVO"
+  "erro": "Curso não encontrado"
 }
 8. PATCH /cursos/3 (altera só o status)
 {
-  "id": 3,
-  "nome": "Instrumentação",
-  "descricao": "Instrumentação Industrial",
-  "cargaHoraria": 380,
-  "status": "ENCERRADO"
+  "erro": "Curso não encontrado"
 }
 
 ===== MATRÍCULAS =====
 9. POST /matriculas (201)
 {
-  "id": 3,
-  "cursoId": 1,
-  "aluno": "Eduarda Kramer dos Santos",
-  "email": "eduarda@email.com",
-  "status": "ATIVA"
+  "erro": "Curso informado não existe"
 }
 {
-  "id": 4,
-  "cursoId": 1,
-  "aluno": "Emily Sibia de Paula",
-  "email": "emily@email.com",
-  "status": "ATIVA"
+  "erro": "Curso informado não existe"
 }
 {
-  "id": 5,
-  "cursoId": 2,
-  "aluno": "Lucas Silva",
-  "email": "lucas@email.com",
-  "status": "ATIVA"
+  "erro": "Curso informado não existe"
 }
 10. POST /matriculas sem campos (400)
 {"erro":"Campos obrigatórios: cursoId, aluno, email, status"}HTTP 400
@@ -174,21 +171,14 @@
     "cursoId": 1,
     "aluno": "Eduarda Kramer dos Santos",
     "email": "eduarda@email.com",
-    "status": "ATIVA"
+    "status": "CONCLUIDA"
   },
   {
     "id": 2,
     "cursoId": 2,
     "aluno": "Emily Sibia de Paula",
     "email": "emily@email.com",
-    "status": "ATIVA"
-  },
-  {
-    "id": 3,
-    "cursoId": 1,
-    "aluno": "Eduarda Kramer dos Santos",
-    "email": "eduarda@email.com",
-    "status": "ATIVA"
+    "status": "CANCELADA"
   },
   {
     "id": 4,
@@ -202,6 +192,90 @@
     "cursoId": 2,
     "aluno": "Lucas Silva",
     "email": "lucas@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 6,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 7,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 8,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 9,
+    "cursoId": 2,
+    "aluno": "Carlos Dias",
+    "email": "carlos@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 10,
+    "cursoId": 4,
+    "aluno": "Duda Costa",
+    "email": "duda@email.com",
+    "status": "CONCLUIDA"
+  },
+  {
+    "id": 11,
+    "cursoId": 5,
+    "aluno": "Rafa Gomes",
+    "email": "rafa@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 12,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 13,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 14,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 15,
+    "cursoId": 2,
+    "aluno": "Carlos Dias",
+    "email": "carlos@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 16,
+    "cursoId": 4,
+    "aluno": "Duda Costa",
+    "email": "duda@email.com",
+    "status": "CONCLUIDA"
+  },
+  {
+    "id": 17,
+    "cursoId": 5,
+    "aluno": "Rafa Gomes",
+    "email": "rafa@email.com",
     "status": "ATIVA"
   }
 ]
@@ -212,14 +286,7 @@
     "cursoId": 1,
     "aluno": "Eduarda Kramer dos Santos",
     "email": "eduarda@email.com",
-    "status": "ATIVA"
-  },
-  {
-    "id": 3,
-    "cursoId": 1,
-    "aluno": "Eduarda Kramer dos Santos",
-    "email": "eduarda@email.com",
-    "status": "ATIVA"
+    "status": "CONCLUIDA"
   },
   {
     "id": 4,
@@ -227,31 +294,52 @@
     "aluno": "Emily Sibia de Paula",
     "email": "emily@email.com",
     "status": "ATIVA"
+  },
+  {
+    "id": 6,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 7,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 8,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 12,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 13,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 14,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
   }
 ]
 14. GET /matriculas?status=ATIVA (filtro por status)
 [
-  {
-    "id": 1,
-    "cursoId": 1,
-    "aluno": "Eduarda Kramer dos Santos",
-    "email": "eduarda@email.com",
-    "status": "ATIVA"
-  },
-  {
-    "id": 2,
-    "cursoId": 2,
-    "aluno": "Emily Sibia de Paula",
-    "email": "emily@email.com",
-    "status": "ATIVA"
-  },
-  {
-    "id": 3,
-    "cursoId": 1,
-    "aluno": "Eduarda Kramer dos Santos",
-    "email": "eduarda@email.com",
-    "status": "ATIVA"
-  },
   {
     "id": 4,
     "cursoId": 1,
@@ -265,6 +353,76 @@
     "aluno": "Lucas Silva",
     "email": "lucas@email.com",
     "status": "ATIVA"
+  },
+  {
+    "id": 6,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 7,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 8,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 9,
+    "cursoId": 2,
+    "aluno": "Carlos Dias",
+    "email": "carlos@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 11,
+    "cursoId": 5,
+    "aluno": "Rafa Gomes",
+    "email": "rafa@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 12,
+    "cursoId": 1,
+    "aluno": "Maria Silva",
+    "email": "maria@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 13,
+    "cursoId": 1,
+    "aluno": "João Souza",
+    "email": "joao@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 14,
+    "cursoId": 1,
+    "aluno": "Ana Lima",
+    "email": "ana@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 15,
+    "cursoId": 2,
+    "aluno": "Carlos Dias",
+    "email": "carlos@email.com",
+    "status": "ATIVA"
+  },
+  {
+    "id": 17,
+    "cursoId": 5,
+    "aluno": "Rafa Gomes",
+    "email": "rafa@email.com",
+    "status": "ATIVA"
   }
 ]
 15. GET /matriculas/1 (por ID)
@@ -273,17 +431,13 @@
   "cursoId": 1,
   "aluno": "Eduarda Kramer dos Santos",
   "email": "eduarda@email.com",
-  "status": "ATIVA"
+  "status": "CONCLUIDA"
 }
 16. GET /matriculas/999 (404)
 {"erro":"Matrícula não encontrada"}HTTP 404
 17. PUT /matriculas/1 (substitui tudo)
 {
-  "id": 1,
-  "cursoId": 1,
-  "aluno": "Eduarda Kramer dos Santos",
-  "email": "eduarda@email.com",
-  "status": "CONCLUIDA"
+  "erro": "Curso informado não existe"
 }
 18. PATCH /matriculas/2 (altera só o status)
 {
@@ -297,11 +451,11 @@
 ===== DELETE =====
 19. DELETE /matriculas/3
 {
-  "mensagem": "Matrícula removida com sucesso"
+  "erro": "Matrícula não encontrada"
 }
 20. DELETE /cursos/3
 {
-  "mensagem": "Curso removido com sucesso"
+  "erro": "Curso não encontrado"
 }
 21. DELETE /cursos/999 (404)
 {"erro":"Curso não encontrado"}HTTP 404

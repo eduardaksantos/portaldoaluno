@@ -1,19 +1,41 @@
 #!/bin/bash
-URL="http://localhost:4000/cursos"
 
-echo "[FLUXO] Extraindo dados da API..."
-DADOS=$(curl -s "$URL" | jq -c 'reduce .[] as $item ([]; if any(.[]; .nome == $item.nome) then . else . + [$item] end)')
+# Paleta de cores ANSI vibrantes
+VERMELHO='\033[1;31m'
+VERDE='\033[1;32m'
+AMARELO='\033[1;33m'
+AZUL='\033[1;34m'
+MAGENTA='\033[1;35m'
+CIANO='\033[1;36m'
+CINZA='\033[0;90m'
+BRANCO='\033[1;37m'
+RESET='\033[0m'
 
-echo ""
-echo "Carga horária por curso (cada # = 20h)"
-echo "--------------------------------------"
+# Array para alternar as cores das barras
+CORES=("$CIANO" "$VERDE" "$AMARELO" "$MAGENTA" "$AZUL" "$VERMELHO")
 
-echo "$DADOS" | jq -c '.[]' | while read -r linha; do
-  NOME=$(echo "$linha" | jq -r '.nome')
-  HORAS=$(echo "$linha" | jq -r '.cargaHoraria')
-  BLOCOS=$((HORAS / 20))
-  BARRA=$(printf '#%.0s' $(seq 1 $BLOCOS))
+API_URL="http://localhost:4000/cursos"
 
-  printf "%-18s | %s %sh\n" "$NOME" "$BARRA" "$HORAS"
+clear
+echo -e "${CIANO}╔════════════════════════════════════════════════════════════╗${RESET}"
+echo -e "${CIANO}║        ${BRANCO}DASHBOARD ANALÍTICO - CARGA HORÁRIA POR CURSO${CIANO}       ║${RESET}"
+echo -e "${CIANO}╚════════════════════════════════════════════════════════════╝${RESET}\n"
+
+INDEX=0
+curl -s "$API_URL" | jq -r '.[] | "\(.nome)|\(.cargaHoraria)"' | while IFS="|" read -r CURSO HORAS; do
+    # Seleciona uma cor diferente da lista a cada curso
+    COR_ATUAL=${CORES[$((INDEX % ${#CORES[@]}))]}
+    
+    QTD_BLOCOS=$((HORAS / 15))
+    BARRA=""
+    for ((i=0; i<QTD_BLOCOS; i++)); do
+        BARRA="${BARRA}█"
+    done
+
+    # Nome e barra pintados com a cor da rodada
+    printf "${COR_ATUAL}%-18s${RESET} ${CINZA}│${RESET} ${COR_ATUAL}%-30s${RESET} ${BRANCO}%sh${RESET}\n" "$CURSO" "$BARRA" "$HORAS"
+    
+    INDEX=$((INDEX + 1))
 done
-echo ""
+
+echo -e "\n${CINZA}Legenda: Cada bloco (█) representa 15h de carga horária.${RESET}\n"
