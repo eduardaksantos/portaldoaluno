@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/eduardaksantos/portaldoaluno#readme",
   "dependencies": {
+    "chart.js": "^4.6.2",
     "express": "^5.3.0"
   }
 }

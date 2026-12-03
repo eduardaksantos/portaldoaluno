@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel - Portal do Aluno</title>
+  <link rel="stylesheet" href="/painel/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Portal do Aluno · Painel</h1>
+    <div class="acoes">
+      <label><input type="checkbox" id="auto"> Atualizar a cada 5s</label>
+      <button id="atualizar">Atualizar agora</button>
+    </div>
+  </header>
+
+  <p id="erro" class="aviso" hidden>[ERRO] Não foi possível ler a API. Ela está rodando na porta 4000?</p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grade">
+    <div class="card"><h2>Matrículas por curso</h2><div class="caixa"><canvas id="gMatCurso"></canvas></div><small>Clique numa barra para filtrar a tabela</small></div>
+    <div class="card"><h2>Matrículas por status</h2><div class="caixa"><canvas id="gStatus"></canvas></div><small>Clique numa fatia para filtrar a tabela</small></div>
+    <div class="card"><h2>Carga horária por curso</h2><div class="caixa"><canvas id="gCarga"></canvas></div></div>
+    <div class="card"><h2>Cursos ativos x encerrados</h2><div class="caixa"><canvas id="gCursos"></canvas></div></div>
+  </section>
+
+  <section class="card" id="tabela">
+    <h2>Matrículas <span id="contagem"></span></h2>
+    <div class="filtros">
+      <select id="fCurso"></select>
+      <select id="fStatus"></select>
+      <input id="fBusca" placeholder="Buscar aluno ou e-mail">
+      <button id="limpar">Limpar filtros</button>
+    </div>
+    <div class="rolagem">
+      <table>
+        <thead><tr><th>ID</th><th>Aluno</th><th>E-mail</th><th>Curso</th><th>Status</th></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="/libs/chart.umd.js"></script>
+  <script src="/painel/app.js"></script>
+</body>
+</html>

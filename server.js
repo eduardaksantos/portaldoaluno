@@ -10,6 +10,8 @@ const app = express();
 
 // [FLUXO] Permite que a API entenda JSON enviado no corpo (body) das requisições
 app.use(express.json());
+app.use('/painel', express.static(__dirname + '/public'));
+app.use('/libs', express.static(__dirname + '/node_modules/chart.js/dist'));
 
 // ---------------- BANCO DE DADOS EM MEMÓRIA ----------------
 const cursos = [];
