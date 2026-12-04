@@ -146,3 +146,17 @@ $('auto').addEventListener('change', (e) => {
 });
 
 carregar();
+
+// Inicia o modo ao vivo (5s) automaticamente e configura o botão de copiar link
+timer = setInterval(carregar, 5000);
+
+$('copiarLink').addEventListener('click', () => {
+  const url = window.location.origin + '/painel/matricular.html';
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = $('copiarLink');
+    btn.textContent = 'Link copiado!';
+    setTimeout(() => btn.textContent = 'Copiar link de matrícula', 2500);
+  }).catch(() => {
+    prompt('Copie o link abaixo para enviar:', url);
+  });
+});

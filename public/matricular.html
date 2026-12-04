@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Matrícula - Portal do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 24px 16px 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 100vh;
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      margin: 6px 0 22px;
+      font-weight: 600;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    button {
+      width: 100%;
+      background: #4f46e5;
+      color: #fff;
+      border: 0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #4338ca; }
+    .msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+    .ok { background: #d1fae5; color: #065f46; display: block; }
+    .err { background: #ffe4e6; color: #9f1239; display: block; }
+
+    .lista-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .lista-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #1e293b;
+    }
+    .badge-total {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .item-aluno {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+    .item-aluno:last-child { border-bottom: 0; }
+    .nome-aluno { font-weight: 700; color: #0f172a; }
+    .curso-tag {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .link-painel {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ec4899;
+      text-decoration: none;
+    }
+    .link-painel:hover { text-decoration: underline; }
+    .kitty {
+      position: fixed;
+      bottom: 0;
+      right: 12px;
+      width: 110px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Portal do Aluno</h1>
+    <p class="sub">Faça sua matrícula online</p>
+
+    <form id="formMatricula">
+      <label for="aluno">Seu nome completo</label>
+      <input id="aluno" required placeholder="Ex: Maria Eduarda">
+
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" required placeholder="Ex: maria@email.com">
+
+      <label for="cursoId">Escolha o curso</label>
+      <select id="cursoId" required>
+        <option value="">Carregando cursos...</option>
+      </select>
+
+      <button type="submit">Confirmar Matrícula</button>
+    </form>
+
+    <div id="mensagem" class="msg"></div>
+  </div>
+
+  <div class="box">
+    <div class="lista-header">
+      <h2>Alunos Matriculados</h2>
+      <span id="totalBadge" class="badge-total">0</span>
+    </div>
+    <div id="listaAlunos">Carregando...</div>
+    <a href="/painel/" class="link-painel">Ver gráficos ao vivo no Painel &rarr;</a>
+  </div>
+
+  <img src="/painel/kitty.png" alt="Hello Kitty" class="kitty">
+
+  <script>
+    const selectCurso = document.getElementById('cursoId');
+    const msg = document.getElementById('mensagem');
+    const listaAlunos = document.getElementById('listaAlunos');
+    const totalBadge = document.getElementById('totalBadge');
+    let mapaCursos = {};
+
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function carregarTudo() {
+      try {
+        const [rc, rm] = await Promise.all([fetch('/cursos'), fetch('/matriculas')]);
+        const cursos = await rc.json();
+        const matriculas = await rm.json();
+
+        mapaCursos = {};
+        cursos.forEach(c => mapaCursos[c.id] = c.nome);
+
+        const ativos = cursos.filter(c => c.status === 'ATIVO');
+        if (!selectCurso.dataset.carregado) {
+          selectCurso.innerHTML = ativos.length
+            ? ativos.map(c => `<option value="${c.id}">${esc(c.nome)} (${c.cargaHoraria}h)</option>`).join('')
+            : '<option value="">Nenhum curso ativo no momento</option>';
+          selectCurso.dataset.carregado = '1';
+        }
+
+        totalBadge.textContent = matriculas.length;
+        const recentes = [...matriculas].reverse();
+        listaAlunos.innerHTML = recentes.length
+          ? recentes.map(m => `
+              <div class="item-aluno">
+                <span class="nome-aluno">${esc(m.aluno)}</span>
+                <span class="curso-tag">${esc(mapaCursos[m.cursoId] || 'Curso ' + m.cursoId)}</span>
+              </div>
+            `).join('')
+          : '<p style="color:#64748b;font-size:13px;">Nenhuma matrícula ainda.</p>';
+      } catch (e) {
+        listaAlunos.innerHTML = '<p style="color:#9f1239;font-size:13px;">Erro ao carregar lista.</p>';
+      }
+    }
+
+    document.getElementById('formMatricula').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg';
+      const payload = {
+        aluno: document.getElementById('aluno').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        cursoId: Number(selectCurso.value),
+        status: 'ATIVA'
+      };
+
+      try {
+        const res = await fetch('/matriculas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const dados = await res.json();
+        if (!res.ok) throw new Error(dados.erro || 'Erro ao matricular');
+
+        msg.textContent = `Matrícula #${dados.id} confirmada! Seu nome já aparece na lista abaixo.`;
+        msg.className = 'msg ok';
+        e.target.reset();
+        await carregarTudo();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'msg err';
+      }
+    });
+
+    carregarTudo();
+  </script>
+</body>
+</html>
