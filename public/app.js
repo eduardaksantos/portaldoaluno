@@ -3,7 +3,9 @@ let cursos = [];
 let matriculas = [];
 const graficos = {};
 const filtro = { cursoId: '', status: '', busca: '' };
-const CORES = ['#2e7d32', '#1565c0', '#ef6c00', '#6a1b9a', '#c62828', '#00838f'];
+
+// Paleta moderna (Índigo, Violeta, Esmeralda, Âmbar, Rosa, Ciano)
+const CORES = ['#4f46e5', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
 const STATUS = ['ATIVA', 'CONCLUIDA', 'CANCELADA'];
 
 const $ = (id) => document.getElementById(id);
@@ -24,7 +26,6 @@ async function carregar() {
     $('erro').hidden = true;
     desenhar();
   } catch (e) {
-    // [ERRO] API offline ou resposta inválida
     $('erro').hidden = false;
   }
 }
@@ -61,29 +62,39 @@ function desenharGraficos() {
   const ativos = cursos.filter((c) => c.status === 'ATIVO').length;
   const encerrados = cursos.filter((c) => c.status === 'ENCERRADO').length;
   const base = { maintainAspectRatio: false };
+  const gradeSuave = { color: '#f1f5f9' };
 
   grafico('gMatCurso', {
     type: 'bar',
-    data: { labels: nomes, datasets: [{ label: 'Matrículas', data: porCurso, backgroundColor: CORES }] },
-    options: { ...base, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
-      onClick: (e, el) => { if (el.length) filtrarPor('cursoId', cursos[el[0].index].id); } }
+    data: { labels: nomes, datasets: [{ label: 'Matrículas', data: porCurso, backgroundColor: CORES, borderRadius: 6 }] },
+    options: {
+      ...base,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: gradeSuave, ticks: { precision: 0 } } },
+      onClick: (e, el) => { if (el.length) filtrarPor('cursoId', cursos[el[0].index].id); }
+    }
   });
 
   grafico('gStatus', {
     type: 'doughnut',
-    data: { labels: STATUS, datasets: [{ data: porStatus, backgroundColor: ['#2e7d32', '#1565c0', '#c62828'] }] },
-    options: { ...base, onClick: (e, el) => { if (el.length) filtrarPor('status', STATUS[el[0].index]); } }
+    data: { labels: STATUS, datasets: [{ data: porStatus, backgroundColor: ['#10b981', '#6366f1', '#f43f5e'], borderWidth: 2, borderColor: '#ffffff' }] },
+    options: { ...base, cutout: '65%', onClick: (e, el) => { if (el.length) filtrarPor('status', STATUS[el[0].index]); } }
   });
 
   grafico('gCarga', {
     type: 'bar',
-    data: { labels: nomes, datasets: [{ label: 'Horas', data: cursos.map((c) => Number(c.cargaHoraria)), backgroundColor: '#1565c0' }] },
-    options: { ...base, indexAxis: 'y', plugins: { legend: { display: false } } }
+    data: { labels: nomes, datasets: [{ label: 'Horas', data: cursos.map((c) => Number(c.cargaHoraria)), backgroundColor: '#6366f1', borderRadius: 6 }] },
+    options: {
+      ...base,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: gradeSuave }, y: { grid: { display: false } } }
+    }
   });
 
   grafico('gCursos', {
     type: 'pie',
-    data: { labels: ['ATIVO', 'ENCERRADO'], datasets: [{ data: [ativos, encerrados], backgroundColor: ['#2e7d32', '#9e9e9e'] }] },
+    data: { labels: ['ATIVO', 'ENCERRADO'], datasets: [{ data: [ativos, encerrados], backgroundColor: ['#10b981', '#cbd5e1'], borderWidth: 2, borderColor: '#ffffff' }] },
     options: base
   });
 }

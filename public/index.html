@@ -4,18 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel - Portal do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/painel/estilo.css">
 </head>
 <body>
   <header>
-    <h1>Portal do Aluno · Painel</h1>
+    <div class="titulo-central">
+      <h1>Portal do Aluno</h1>
+      <p class="autoras">Eduarda Kramer e Emily Sibia</p>
+    </div>
     <div class="acoes">
       <label><input type="checkbox" id="auto"> Atualizar a cada 5s</label>
       <button id="atualizar">Atualizar agora</button>
     </div>
   </header>
 
-  <p id="erro" class="aviso" hidden>[ERRO] Não foi possível ler a API. Ela está rodando na porta 4000?</p>
+  <p id="erro" class="aviso" hidden>[ERRO] Não foi possível ler a API. Ela está rodando?</p>
 
   <section class="kpis" id="kpis"></section>
 
@@ -41,6 +47,8 @@
       </table>
     </div>
   </section>
+
+  <img src="/painel/kitty.png" alt="Hello Kitty" class="kitty-canto">
 
   <script src="/libs/chart.umd.js"></script>
   <script src="/painel/app.js"></script>
